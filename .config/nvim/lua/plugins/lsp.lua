@@ -5,13 +5,25 @@ return {
         {
             "mason-org/mason-lspconfig.nvim",
             opts = {
-                ensure_installed = { "pyrefly", "lua_ls", "eslint", "tailwindcss", "tsc", "gopls" },
+                ensure_installed = { "pyrefly", "lua_ls", "eslint", "jsonls", "tailwindcss", "tsc", "gopls", "yamlls" },
                 automatic_enable = false,
             },
         },
+        { "b0o/SchemaStore.nvim", lazy = true },
         { "j-hui/fidget.nvim", opts = {} },
     },
     config = function()
+        vim.lsp.config("jsonls", {
+            before_init = function(_, config)
+                config.settings.json.schemas = require("schemastore").json.schemas()
+            end,
+            settings = {
+                json = {
+                    validate = { enable = true },
+                },
+            },
+        })
+
         vim.lsp.config("pyright", {
             before_init = function(_, config)
                 local root = config.root_dir
@@ -48,11 +60,13 @@ return {
             "clangd",
             "eslint",
             "gopls",
+            "jsonls",
             "lua_ls",
             "pyrefly",
             "sourcekit",
             "tailwindcss",
             "tsc",
+            "yamlls",
         })
 
         local highlight_group = vim.api.nvim_create_augroup("LspDocumentHighlight", { clear = true })
