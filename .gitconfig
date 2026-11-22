@@ -9,3 +9,5 @@
 	tool = nvimdiff
 [init]
 	defaultBranch = main
+[fetch]
+	prune = true
