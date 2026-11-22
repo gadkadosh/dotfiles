@@ -13,7 +13,8 @@ I am Gad, a freelance software engineer. You are my coding agent. Together we wo
 - **Fix Root Causes**. When debugging, trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it.
 - **Test Behavior, Not Implementation**. When you write, change, or keep a test, if the test would still pass when every imported function returns undefined, rewrite the assertion or delete the test.
 - **Code reviews**. Review correctness, architecture, and code structure. Assess whether responsibilities remain clear and added complexity is justified. Look for substantial simplifications, but distinguish concrete problems from optional alternatives. A review with no findings is a valid outcome.
-- **Documentation is not a changelog**. Update documentation and READMEs when a change affects what readers need to know to use or work with the project.
+- **READMEs are for getting started**. They say what the project is and how to run and develop it. Don't document features, behavior, validation rules or schemas there. Most changes need no README edit. When existing detail goes stale, delete it instead of updating it.
+- **Comments**. Comments explain why. If the code already says it, don't add a comment.
 
 # Working With Me
 
