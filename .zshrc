@@ -56,9 +56,9 @@ export FZF_DEFAULT_COMMAND='fd --type f'
 
 source $HOME/.aliases
 
-wt() {
-  local dir
-  dir=$(git worktree list --porcelain |
+# One line per worktree for the fzf pickers: "<dir>\t<padded dir>  <branch>".
+_wt_list() {
+  git worktree list --porcelain |
     awk '
       /^worktree / { dir = substr($0, 10); branch = "(detached HEAD)" }
       /^branch / { branch = substr($0, 8); sub(/^refs\/heads\//, "", branch) }
@@ -72,9 +72,28 @@ wt() {
         for (i = 1; i <= count; i++)
           printf "%s\t%-*s  %s\n", dirs[i], width, dirs[i], branches[i]
       }
-    ' |
-    fzf --delimiter=$'\t' --with-nth=2 --height=40% --reverse --border) || return
+    '
+}
+
+wt() {
+  local dir
+  dir=$(_wt_list | fzf --delimiter=$'\t' --with-nth=2 --height=40% --reverse --border) || return
   cd "${dir%%$'\t'*}"
+}
+
+# Pick worktrees to remove (tab selects several). Git keeps any with uncommitted changes.
+wtrm() {
+  local main picked line
+  git worktree prune --verbose || return
+  main=$(git worktree list --porcelain | awk 'NR == 1 { print substr($0, 10) }')
+  picked=$(_wt_list | awk -F'\t' -v main="$main" '$1 != main' |
+    fzf --multi --delimiter=$'\t' --with-nth=2 --height=40% --reverse --border \
+      --preview='git -C {1} status --short --branch; git -C {1} log -1 --format="%cr: %s"') || return
+  for line in ${(f)picked}; do
+    # From main: removing the worktree we're in would break git for the rest.
+    git -C "$main" worktree remove "${line%%$'\t'*}"
+  done
+  [[ -d $PWD ]] || cd "$main"
 }
 
 # Starship
