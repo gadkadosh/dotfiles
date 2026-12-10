@@ -96,6 +96,19 @@ wtrm() {
   [[ -d $PWD ]] || cd "$main"
 }
 
+# Delete branches whose remote was deleted, usually merged PRs. All start selected; untick to keep.
+# Forced, since squash merges never look merged; a branch checked out in a worktree is skipped.
+gone() {
+  local branches picked
+  git fetch --prune --quiet || return
+  branches=$(git branch --format='%(refname:short) %(upstream:track)' | awk '$2 == "[gone]" { print $1 }')
+  [[ -n $branches ]] || { echo "No branches with a deleted remote."; return; }
+  picked=$(print -r -- "$branches" |
+    fzf --multi --bind='load:select-all' --height=40% --reverse --border \
+      --preview='git log -1 --format="%cr: %s" {}') || return
+  git branch -D ${(f)picked}
+}
+
 # Starship
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
