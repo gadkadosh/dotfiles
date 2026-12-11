@@ -1,22 +1,28 @@
-tap "hashicorp/tap", trusted: true
+tap "abue-ammar/tinycast", trusted: { casks: ["tinycast"] }
+tap "anomalyco/tap"
+tap "cirruslabs/cli", trusted: { formulae: ["tart"] }
+tap "openai/tools", trusted: true
+tap "steipete/tap"
 # Run your GitHub Actions locally
 brew "act"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # GNU internationalization (i18n) and localization (l10n) library
 brew "gettext"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
 # Cross-platform make
 brew "cmake"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
+# View disk space usage and delete unwanted data, fast
+brew "dua-cli"
 # Run arbitrary commands when files change
 brew "entr"
 # Simple, fast and user-friendly alternative to find
@@ -27,6 +33,8 @@ brew "ffmpeg"
 brew "flake8"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# WebDriver <-> Marionette proxy
+brew "geckodriver"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -51,6 +59,8 @@ brew "kind"
 brew "kubernetes-cli"
 # Postgres C API library
 brew "libpq", link: true
+# Count lines of code quickly
+brew "loc"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
 # NCurses Disk Usage
@@ -59,10 +69,14 @@ brew "ncdu"
 brew "neovim"
 # Small build system for use with gyp or CMake
 brew "ninja"
+# Libraries for security-enabled client and server applications
+brew "nss"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # AI coding agent, built for the terminal
 brew "opencode"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Shell command parallelization utility
 brew "parallel"
 # AI agent toolkit
@@ -71,10 +85,8 @@ brew "pi-coding-agent"
 brew "pkgconf"
 # Fast, disk space efficient package manager
 brew "pnpm"
-# Tool for managing OCI containers and pods
-brew "podman"
-# Alternative to docker-compose using podman
-brew "podman-compose"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
 # Unix pager optimized for psql
 brew "pspg"
 # Fast type checker and IDE for Python
@@ -101,10 +113,18 @@ brew "watson"
 brew "weasyprint"
 # Command-line client for WebSockets
 brew "websocat"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Terraform
-brew "hashicorp/tap/terraform"
+# Run macOS and Linux VMs on Apple Hardware
+brew "openai/tools/tart", trusted: true
+# Lightning-fast macOS screenshots & AI vision analysis
+brew "steipete/tap/peekaboo", trusted: true
+# Terminal-based AI coding assistant
+cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
 # Set of tools to manage resources and applications hosted on Google Cloud
@@ -113,16 +133,22 @@ cask "gcloud-cli"
 cask "ghostty"
 # Chromium-based web browser
 cask "helium-browser"
-# Control your tools with a few keystrokes
-cask "raycast"
-# Virtual machines UI using QEMU
-cask "utm"
-# Application launcher and command palette
-cask "vicinae"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
+# Imaging utility to install operating systems to a microSD card
+cask "raspberry-pi-imager"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
+# Minimal GUI for AI code agents
+cask "t3-code"
+# Application launcher and productivity tool
+cask "tinycast"
 # Multiplayer code editor
 cask "zed"
 # Gecko based web browser
 cask "zen"
 go "github.com/bootdotdev/bootdev"
+go "golang.org/x/tools/cmd/deadcode"
+go "fitools"
 npm "groq-cli"
 npm "vercel"
