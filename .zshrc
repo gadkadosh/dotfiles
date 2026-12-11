@@ -31,8 +31,6 @@ bindkey '^[[A' up-line-or-beginning-search
 bindkey '^P' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 bindkey '^N' down-line-or-beginning-search
-bindkey -M viins '^[b' backward-word
-bindkey -M viins '^[f' forward-word
 
 # setopt appendhistory
 setopt incappendhistory
@@ -112,34 +110,3 @@ gone() {
 # Starship
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
-
-#compdef opencode
-###-begin-opencode-completions-###
-#
-# yargs command completion script
-#
-# Installation: opencode completion >> ~/.zshrc
-#    or opencode completion >> ~/.zprofile on OSX.
-#
-_opencode_yargs_completions()
-{
-  local reply
-  local si=$IFS
-  IFS=$'
-' reply=($(COMP_CWORD="$((CURRENT-1))" COMP_LINE="$BUFFER" COMP_POINT="$CURSOR" opencode --get-yargs-completions "${words[@]}"))
-  IFS=$si
-  if [[ ${#reply} -gt 0 ]]; then
-    _describe 'values' reply
-  else
-    _default
-  fi
-}
-if [[ "'${zsh_eval_context[-1]}" == "loadautofunc" ]]; then
-  _opencode_yargs_completions "$@"
-else
-  compdef _opencode_yargs_completions opencode
-fi
-###-end-opencode-completions-###
-
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /opt/homebrew/bin/terraform terraform
