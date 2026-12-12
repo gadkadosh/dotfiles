@@ -17,8 +17,6 @@ brew "bash"
 brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
-# Cross-platform make
-brew "cmake"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # View disk space usage and delete unwanted data, fast
@@ -53,8 +51,6 @@ brew "libtool"
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# Run local Kubernetes cluster in Docker
-brew "kind"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
 # Postgres C API library
@@ -67,8 +63,6 @@ brew "mkcert"
 brew "ncdu"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Small build system for use with gyp or CMake
-brew "ninja"
 # Libraries for security-enabled client and server applications
 brew "nss"
 # Search tool like grep and The Silver Searcher
@@ -81,20 +75,12 @@ brew "openssl@3"
 brew "parallel"
 # AI agent toolkit
 brew "pi-coding-agent"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Unix pager optimized for psql
 brew "pspg"
-# Fast type checker and IDE for Python
-brew "pyrefly"
-# Static type checker for Python
-brew "pyright"
-# Safe, concurrent, practical language
-brew "rust"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
@@ -107,8 +93,6 @@ brew "tree"
 brew "uv"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
-# Command-line tool to track (your) time
-brew "watson"
 # Convert HTML to PDF
 brew "weasyprint"
 # Command-line client for WebSockets
@@ -127,8 +111,6 @@ cask "claude-code"
 cask "codex"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
-# Set of tools to manage resources and applications hosted on Google Cloud
-cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Chromium-based web browser
